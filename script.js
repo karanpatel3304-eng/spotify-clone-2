@@ -62,12 +62,12 @@ const ALBUMS = [
   { id: "al4", title: "Baarish",      artist: "a4", year: 2025, lang: "hi", hue: 160, songs: [7, 8] },
   { id: "al5", title: "Safarnama",    artist: "a5", year: 2024, lang: "hi", hue: 10,  songs: [9, 10] },
   { id: "al6", title: "Dil Ki Dhun",  artist: "a6", year: 2026, lang: "hi", hue: 320, songs: [11, 12] },
-{ id: "al7", title: "assets/cad3img.jpeg",  artist: "a7", year: 2026, lang: "hi", hue: 320, songs: [11, 12] },
-{ id: "al8", title: "assets/card4img.jpeg",  artist: "a7", year: 2026, lang: "hi", hue: 320, songs: [11, 12] },
-{ id: "al9", title: "assets/card2img.jpeg",  artist: "a7", year: 2026, lang: "hi", hue: 320, songs: [11, 12] },
-{ id: "al10", title: "assets/card5img.jpeg",  artist: "a7", year: 2026, lang: "hi", hue: 320, songs: [11, 12] },
-{ id: "al11", title: "assets/card6img.jpeg",  artist: "a7", year: 2026, lang: "hi", hue: 320, songs: [11, 12] },
-{ id: "al12", title: "assets/card8img.jpeg",  artist: "a7", year: 2026, lang: "hi", hue: 320, songs: [11, 12] },
+{ id: "al7", title: "Ishqa Ve",  artist: "a7", year: 2026, lang: "hi", hue: 320, songs: [13] },
+{ id: "al8", title: "Dhurandhar",  artist: "a8", year: 2026, lang: "hi", hue: 320, songs: [14] },
+{ id: "al9", title: "Mahiye Jinna Sohna",  artist: "a9", year: 2026, lang: "hi", hue: 320, songs: [15] },
+{ id: "al10", title: "Sawar Loon",  artist: "a10", year: 2026, lang: "hi", hue: 320, songs: [16] },
+{ id: "al11", title: "Chalre Chalre Waal",  artist: "a11", year: 2026, lang: "hi", hue: 320, songs: [17] },
+{ id: "al12", title: "Say Yes to Heaven",  artist: "a12", year: 2026, lang: "en", hue: 320, songs: [18] },
 ];
 const SONGS = [
   { id: 1, title: "Neon Skyline", artist: "a1", album: "al1", lang: "en", plays: 98234120, src: SH(1) },
@@ -262,6 +262,7 @@ const songArt = (s, al) => s.image
 
 function coverEl(cls, hue, label, opts = {}) {
   if (opts.liked) return `<div class="cover ${cls} liked-cover${opts.round ? " round" : ""}">${ic("heartOn")}</div>`;
+  if (opts.image) return `<div class="cover ${cls}${opts.round ? " round" : ""}" style="background:url(&quot;${esc(opts.image)}&quot;) center/cover"></div>`;
   const st = styleFor(label, opts.round || cls.includes("round"));
   return `<div class="cover ${cls}${opts.round ? " round" : ""}" style="background:${artURL(st, hue, label)} center/cover"></div>`;
 }
@@ -568,7 +569,7 @@ function renderRight() {
   if (!id) { el.innerHTML = `<div class="r-head"><span>Now playing</span><button class="x" data-closeright>${ic("x")}</button></div><div class="r-body"><p style="color:var(--muted)">Play a song to see it here.</p></div>`; return; }
   const s = song(id), a = artist(s.artist), al = album(s.album);
   el.innerHTML = `<div class="r-head"><span><a data-go="al:${al.id}">${esc(al.title)}</a></span><button class="x" data-closeright>${ic("x")}</button></div>
-    <div class="r-body">${coverEl("", al.hue, al.title)}
+    <div class="r-body">${coverEl("", al.hue, al.title, { image: s.image })}
       <div class="r-title"><div style="min-width:0"><a data-go="al:${al.id}">${esc(s.title)}</a></div><button class="like ${isLiked(id) ? "on" : ""}" data-like="${id}">${ic(isLiked(id) ? "heartOn" : "heart")}</button></div>
       <div class="r-artist"><a data-go="artist:${a.id}">${esc(a.name)}</a> • ${LANG_LABEL[s.lang]}</div>
       <div class="r-card"><div class="r-card-top" style="background:${artURL("blobs", a.hue, a.name)} center/cover"><span class="big"></span><span>About the artist</span></div>
@@ -579,7 +580,7 @@ function renderRight() {
 }
 function qItem(id, cur) {
   const s = song(id), a = artist(s.artist), al = album(s.album);
-  return `<div class="q-item ${cur ? "cur" : ""}" data-qplay="${id}">${coverEl("s48", al.hue, al.title)}<div style="min-width:0"><div class="t">${esc(s.title)}</div><div class="a">${esc(a.name)}</div></div></div>`;
+  return `<div class="q-item ${cur ? "cur" : ""}" data-qplay="${id}">${coverEl("s48", al.hue, al.title, { image: s.image })}<div style="min-width:0"><div class="t">${esc(s.title)}</div><div class="a">${esc(a.name)}</div></div></div>`;
 }
 
 // ---------- Playback ----------
