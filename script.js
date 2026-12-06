@@ -1409,11 +1409,9 @@ function initialRoute() {
 go(initialRoute());
 restoreSession();
 function playcard(index) {
-    const customSongs = [1, 14, 13, 15, 16, 17, 18];
-
-    const songId = customSongs[index];
-
-    if (songId) {
-        playIds([songId], 0, null);
-    }
+  const customSongs = [14, 13, 15, 16, 17, 18];
+  const startIndex = index - 1;
+  if (startIndex >= 0 && startIndex < customSongs.length) {
+    playIds(customSongs, startIndex, null);
+  }
 }
