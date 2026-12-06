@@ -1,0 +1,221 @@
+
++<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotify Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <a class="logo" id="logo" title="Home"><span data-icon="logo"></span></a>
+      <div class="top-center">
+        <button class="round-btn home-btn" id="homeBtn" title="Home"><span data-icon="home"></span></button>
+        <div class="searchbar">
+          <span class="s-icon" data-icon="search"></span>
+          <input id="searchInput" type="text" placeholder="What do you want to play?" autocomplete="off">
+          <button class="browse-btn" id="browseBtn" title="Browse"><span data-icon="browse"></span></button>
+        </div>
+      </div>
+      <div class="top-right">
+        <a class="top-link" data-go="premium">Premium</a>
+        <a class="top-link" data-go="help">Support</a>
+        <a class="top-link" data-go="about">About</a>
+        <span class="top-sep"></span>
+        <button class="btn-white vid-link" id="premiumBtn" data-go="premium">Explore Premium</button>
+        <button class="btn-white vid-link alt" id="videosBtn" title="Music videos">▶ Videos</button>
+        <button class="avatar" id="avatarBtn" title="Profile">R</button>
+      </div>
+    </header>
+
+    <!-- Library -->
+    <aside class="library panel" id="library">
+      <div class="lib-head">
+        <button class="lib-title" id="libToggle"><span data-icon="library"></span> Your Library</button>
+        <button class="round-btn dark" id="createPl" title="Create playlist"><span data-icon="plus"></span></button>
+      </div>
+      <div class="chips" id="libChips">
+        <button class="chip" data-f="playlists">Playlists</button>
+        <button class="chip" data-f="artists">Artists</button>
+        <button class="chip" data-f="albums">Albums</button>
+        <button class="chip" data-f="podcasts">Podcasts</button>
+      </div>
+      <div class="lib-list" id="libList"></div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main panel" id="main">
+      <div class="main-nav" id="mainNav">
+        <button class="round-btn dark" id="backBtn" title="Go back"><span data-icon="back"></span></button>
+        <button class="round-btn dark" id="fwdBtn" title="Go forward"><span data-icon="forward"></span></button>
+        <div class="nav-title" id="navTitle"></div>
+      </div>
+      <div id="view" class="view"></div>
+<audio id="audioPlayer"></audio>
+<div class="main-content">
+   <h2>Favorite Songs </h2>
+   <div class="card-container">
+   <div class="card" onclick="playcard(4)">
+    <img src="assets/card5img.jpeg" class="card-img">
+    <p class="card-title">Sawaar Loon</p>
+    <p class="card-info">Monali Thakur,Amit Trivedi</p>
+   </div>
+   <div class="card" onclick="playcard(5)">
+    <img src="assets/card6img.jpeg" class="card-img">
+    <p class="card-title">Chalre Chalre Waal</p>
+    <p class="card-info">shanzy shawl</p>
+   </div>
+   <div class="card" onclick="playcard(6)">
+    <img src="assets/card8img.jpeg" class="card-img">
+    <p class="card-title">Say Yes to Heaven</p>
+    <p class="card-info">Lana Del Rey</p>
+   </div>
+</div>
+<br>
+     <h2>Episodes you might like</h2>
+   <div class="card-container">
+   <div class="card" onclick="playcard(3)">
+    <img src="assets/card2img.jpeg" class="card-img">
+    <p class="card-title">Mahiye Jinna Sona</p>
+    <p class="card-info">Darshan Raval</p>
+   </div>
+   <div class="card" onclick="playcard(2)">
+    <img src="assets/card3img.jpeg" class="card-img">
+    <p class="card-title">Ishqa Ve</p>
+    <p class="card-info">Zeeshan Ali,Yuvraj Tung</p>
+   </div>
+   <div class="card" onclick="playcard(1)">
+    <img src="assets/card4img.jpeg" class="card-img">
+    <p class="card-title">Dhurandhar</p>
+    <p class="card-info">Shashwat Sachdev</p>
+    </div>
+    </div>
+    </div>
+
+      <footer class="site-footer">
+        <div class="sf-cols">
+          <div><h4>Company</h4><a data-go="about">About</a><a data-go="info:jobs">Jobs</a><a data-go="info:record">For the Record</a></div>
+          <div><h4>Communities</h4><a data-go="info:artists">For Artists</a><a data-go="info:developers">Developers</a><a data-go="info:advertising">Advertising</a><a data-go="info:investors">Investors</a><a data-go="info:vendors">Vendors</a></div>
+          <div><h4>Useful links</h4><a data-go="help">Support</a><a data-go="contact">Contact us</a><a data-go="premium">Premium plans</a><a data-go="account">Account</a><a data-go="podcasts">Podcasts</a><a data-go="radio">Radio</a></div>
+          <div class="sf-social"><a title="Instagram (demo)" data-social>IG</a><a title="Twitter (demo)" data-social>X</a><a title="Facebook (demo)" data-social>f</a></div>
+        </div>
+        <div class="sf-bottom">
+          <div class="sf-legal"><a data-go="info:privacy">Privacy Policy</a><a data-go="info:terms">Terms of Use</a><a data-go="info:cookies">Cookies</a><a data-go="info:accessibility">Accessibility</a><a data-openkb>Keyboard shortcuts</a></div>
+          <div class="sf-copy">© 2026 Spotify Clone — a learning project. Not affiliated with, or endorsed by, Spotify. Demo audio by SoundHelix; videos are embedded from YouTube.</div>
+        </div>
+      </footer>
+    </main>
+
+
+    <!-- Right panel -->
+    <aside class="right panel" id="right"></aside>
+
+    <!-- Player -->
+    <footer class="player">
+      <div class="p-left">
+        <div id="npCover" class="cover np-cover hidden"></div>
+        <div class="np-text">
+          <div id="npTitle" class="np-title"></div>
+          <div id="npArtist" class="np-artist"></div>
+        </div>
+        <button id="likeBtn" class="icon-btn like-btn hidden" title="Save to Liked Songs"></button>
+      </div>
+    
+      <div class="p-center">
+        <div class="buttons">
+          <button id="shuffleBtn" class="icon-btn" title="Enable shuffle"><span data-icon="shuffle"></span></button>
+          <button id="prevBtn" class="icon-btn lg" title="Previous"><span data-icon="prev"></span></button>
+          <button id="playBtn" class="play-btn" title="Play"><span data-icon="play"></span></button>
+          <button id="nextBtn" class="icon-btn lg" title="Next"><span data-icon="next"></span></button>
+          <button id="repeatBtn" class="icon-btn" title="Enable repeat"><span data-icon="repeat"></span></button>
+        </div>
+        <div class="progress-row">
+          <span id="curTime" class="time">0:00</span>
+          <input id="seek" class="slider" type="range" min="0" max="1000" value="0">
+          <span id="durTime" class="time">0:00</span>
+        </div>
+      </div>
+    
+
+      <div class="p-right">
+        <button id="npViewBtn" class="icon-btn" title="Now playing view"><span data-icon="npview"></span></button>
+        <button id="settingsBtn" class="icon-btn" title="Playback speed &amp; sleep timer"><span data-icon="clock"></span></button>
+        <button id="queueBtn" class="icon-btn" title="Queue"><span data-icon="queue"></span></button>
+        <button id="muteBtn" class="icon-btn" title="Mute"><span data-icon="volume"></span></button>
+        <input id="volume" class="slider vol" type="range" min="0" max="100" value="70">
+        <button id="fsBtn" class="icon-btn" title="Full-screen player (F)"><span data-icon="fullscreen"></span></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- YouTube video player -->
+  <div id="videoModal" class="vmodal hidden">
+    <div class="vbox">
+      <button class="vclose" data-closevideo title="Close (Esc)">✕</button>
+      <div class="vmain">
+        <div class="vframe"><div id="ytPlayer"></div></div>
+        <div class="vinfo">
+          <div id="vTitle" class="vtitle"></div>
+          <div id="vChannel" class="vchannel"></div>
+          <div id="vErr" class="verr hidden"></div>
+          <a id="vLink" class="btn-outline" target="_blank" rel="noopener">Open on YouTube</a>
+        </div>
+      </div>
+      <div class="vside"><div class="q-sec" style="margin-top:0">Up next</div><div id="vNext"></div></div>
+    </div>
+  </div>
+
+  <!-- Full-screen now playing -->
+  <div id="npFull" class="npfull hidden">
+    <div id="npfBg" class="npf-bg"></div>
+    <button class="vclose" data-closefull title="Close (Esc)">✕</button>
+    <div class="npf-inner">
+      <div id="npfArt" class="cover npf-art"></div>
+      <div class="npf-side">
+        <div id="npfTitle" class="npf-title"></div>
+        <div id="npfArtist" class="npf-artist"></div>
+        <div class="progress-row npf-prog"><span id="npfCur" class="time">0:00</span><input id="npfSeek" class="slider" type="range" min="0" max="1000" value="0"><span id="npfDur" class="time">0:00</span></div>
+        <div class="buttons npf-btns">
+          <button id="npfShuffle" class="icon-btn"><span data-icon="shuffle"></span></button>
+          <button id="npfPrev" class="icon-btn lg"><span data-icon="prev"></span></button>
+          <button id="npfPlay" class="play-btn big"><span data-icon="play"></span></button>
+          <button id="npfNext" class="icon-btn lg"><span data-icon="next"></span></button>
+          <button id="npfRepeat" class="icon-btn"><span data-icon="repeat"></span></button>
+          <button id="npfLike" class="icon-btn"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard shortcuts -->
+  <div id="kbModal" class="vmodal hidden">
+    <div class="kbbox">
+      <button class="vclose" data-closekb title="Close (Esc)">✕</button>
+      <h2>Keyboard shortcuts</h2>
+      <div class="kb-grid">
+        <span><kbd>Space</kbd></span><span>Play / pause</span>
+        <span><kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>→</kbd></span><span>Previous / next track</span>
+        <span><kbd>←</kbd> / <kbd>→</kbd></span><span>Seek 5 seconds</span>
+        <span><kbd>↑</kbd> / <kbd>↓</kbd></span><span>Volume up / down</span>
+        <span><kbd>M</kbd></span><span>Mute</span>
+        <span><kbd>S</kbd></span><span>Shuffle</span>
+        <span><kbd>R</kbd></span><span>Repeat (off / all / one)</span>
+        <span><kbd>L</kbd></span><span>Like current song</span>
+        <span><kbd>F</kbd></span><span>Full-screen player</span>
+        <span><kbd>/</kbd></span><span>Focus search</span>
+        <span><kbd>?</kbd></span><span>Show this help</span>
+        <span><kbd>Esc</kbd></span><span>Close windows</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu" class="menu hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <audio id="audio" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
+
